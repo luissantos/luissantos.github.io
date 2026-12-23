@@ -31,7 +31,7 @@
         <![endif]-->
 
 
-        {{ .Hugo.Generator }}
+        {{ hugo.Generator }}
         {{ partial "favicon" . }}
 
         {{ with .Params.author }}
@@ -48,7 +48,6 @@
         {{ template "_internal/twitter_cards.html" . }}
         {{ template "_internal/opengraph.html" . }}
         {{ template "_internal/schema.html" . }}
-        {{ template "_internal/google_news.html" . }}
 
         {{ if not (in (printf "%#v" .Site.BaseURL) "localhost") }}
         {{ template "_internal/google_analytics.html" . }}
@@ -99,7 +98,7 @@
 	              </div>
 
                 {{ if not .Params.hideHeader }}
-                {{ .Render "titlebar" }}
+                {{ partial "titlebar" . }}
                 {{ else }}
                 <div class="margin-top-20" ></div>
                 {{ end }}

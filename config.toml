@@ -1,13 +1,15 @@
 baseurl = "https://luissantos.pt"
 
 
-languageCode = "en-us"
+locale = "en-US"
 title = "Luis Santos"
 theme = "ls-theme"
-preserveTaxonomyNames = true
-paginate = 3
-disqusShortname = "luissantos"
-googleAnalytics = "UA-38311570-1"
+[pagination]
+  pagerSize = 3
+[services.disqus]
+  shortname = "luissantos"
+[services.googleAnalytics]
+  ID = "UA-38311570-1"
 
 [params]
     # Sets the meta tag description, usually reserved for the main page
@@ -84,7 +86,7 @@ googleAnalytics = "UA-38311570-1"
 # Insert your username and the icon will apear on the page as long as
 # socialAppearAtTop or socialAppearAtBottom is set to true in the params area
 # The social media icons will appear on the sidebar
-[social]
+[params.social]
     github          = "luissantos"
     bitbucket       = ""
     jsfiddle        = ""
@@ -113,3 +115,6 @@ googleAnalytics = "UA-38311570-1"
     twitter_domain  = ""
     twitter         = ""
     email           = "luis@luissantos.pt"
+
+[markup.goldmark.renderer]
+  unsafe = true

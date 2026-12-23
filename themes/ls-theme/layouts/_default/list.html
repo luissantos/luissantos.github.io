@@ -11,7 +11,7 @@
 	                <div class="isotope-sizer"></div>
             {{ $paginator := .Paginate (where .Pages "Type" "in" site.Params.mainSections  ) 4  }}
             {{ range $paginator.Pages }}
-            {{ .Render "content-list" }}
+            {{ partial (printf "%s/content-list" .Type) . }}
             {{ end }}
 		    </div>
 		    <!-- Isotope Wrapper / End -->

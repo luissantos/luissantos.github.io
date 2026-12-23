@@ -11,19 +11,19 @@
                 {{ .Content }}
             </div>
 
-            {{ .Render "social" }}
+            {{ partial "social" . }}
 
             <div class="clearfix"></div>
 
-            {{ .Render "prev-next" }}
+            {{ partial "prev-next" . }}
 
-            {{ .Render "author" }}
+            {{ partial "author" . }}
 
             <div class="clearfix"></div>
 
             <div class="margin-top-50"></div>
 
-            {{ .Render "reviews" }}
+            {{ partial "reviews" . }}
         </div>
 
         {{ partial "sidebar" . }}

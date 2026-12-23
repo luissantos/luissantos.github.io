@@ -1,14 +1,14 @@
 <article class="post">
-    {{ .Render "header" }}
+    {{ partial "content-header" . }}
 
 
-    {{ .Render "featured" }}
+    {{ partial "featured" . }}
     {{ .Content }}
 
 
 
     <footer>
-        {{ .Render "footer-category" }}
+        {{ partial "footer-category" . }}
     </footer>
 
     <section id="social-share">
@@ -17,9 +17,9 @@
         </ul>
     </section>
 </article>
-{{ .Render "prev-next" }}
+{{ partial "prev-next" . }}
 
-{{ if ne .Site.DisqusShortname "" }}
+{{ if ne .Site.Config.Services.Disqus.Shortname "" }}
     {{ if not (in (printf "%#v" .Site.BaseURL) "localhost2") }}
         <article class="post">
             {{ template "_internal/disqus.html" . }}

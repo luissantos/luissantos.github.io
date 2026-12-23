@@ -6,7 +6,7 @@
   <div class="projects gutter style-4" style="position: relative; min-height: 500px">
     {{ $paginator := .Paginate (where .Pages "Type" "in" site.Params.mainSections ) 4 }}
     {{ range $paginator.Pages }}
-    {{ .Render "content-list" }}
+    {{ partial "projects/content-list" . }}
     {{ end }}
   </div>
 
