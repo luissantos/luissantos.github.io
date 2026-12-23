@@ -114,7 +114,6 @@ theme = "ls-theme"
     facebook_admin  = ""
     twitter_domain  = ""
     twitter         = ""
-    email           = "luis@luissantos.pt"
 
 [markup.goldmark.renderer]
   unsafe = true
