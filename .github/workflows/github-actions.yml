@@ -1,17 +1,35 @@
 name: Build and Deploy
 on: [push]
+env:
+  HUGO_VERSION: 0.173.0
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v2.3.1
+        uses: actions/checkout@v4
+      - name: Cache Hugo
+        id: hugo-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/bin/hugo
+          key: hugo-extended-${{ runner.os }}-${{ env.HUGO_VERSION }}
+      - name: Install Hugo
+        if: steps.hugo-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C "$HOME/.local/bin" hugo
+          chmod +x "$HOME/.local/bin/hugo"
+      - name: Add Hugo to PATH
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Build 🔧
-        run: 'docker run --user $(id -u):$(id -g) --rm -v$(pwd):/src klakegg/hugo:0.91.2'
-      - name: Optimize
-        run: 'docker run -v$(pwd)/public:/src tdewolff/minify:latest minify  -r -o / /src'
+        run: |
+          hugo version
+          hugo --gc --minify --cleanDestinationDir
       - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@4.1.7
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages # The branch the action should deploy to.
           folder: public # The folder the action should deploy.
