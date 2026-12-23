@@ -251,6 +251,9 @@ a {
   .site-nav .btn {
     margin-left: 0;
   }
+  .site-nav .btn + .btn {
+    margin-left: 0.5rem;
+  }
 }
 
 /* Buttons (rebelspt pixel-btn) */
