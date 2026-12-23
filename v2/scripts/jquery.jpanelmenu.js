@@ -1,1 +1,521 @@
-(function(a){a.jPanelMenu=function(c){(typeof c=="undefined"||c==null)&&(c={});var b={options:a.extend({menu:'#menu',panel:'body',trigger:'.menu-trigger',excludedPanelContent:'style, script, .viewer',clone:!0,keepEventHandlers:!1,direction:'left',openPosition:'250px',animated:!1,closeOnContentClick:!1,keyboardShortcuts:[{code:27,open:!1,close:!0},{code:37,open:!1,close:!0},{code:39,open:!0,close:!0},{code:77,open:!0,close:!0}],duration:150,openDuration:c.duration||150,closeDuration:c.duration||150,easing:'ease-in-out',openEasing:c.easing||'ease-in-out',closeEasing:c.easing||'ease-in-out',before:function(){},beforeOpen:function(){},beforeClose:function(){},after:function(){},afterOpen:function(){},afterClose:function(){},beforeOn:function(){},afterOn:function(){},beforeOff:function(){},afterOff:function(){}},c),settings:{transitionsSupported:'WebkitTransition'in document.body.style||'MozTransition'in document.body.style||'msTransition'in document.body.style||'OTransition'in document.body.style||'Transition'in document.body.style,transformsSupported:'WebkitTransform'in document.body.style||'MozTransform'in document.body.style||'msTransform'in document.body.style||'OTransform'in document.body.style||'Transform'in document.body.style,cssPrefix:'',panelPosition:'static',positionUnits:'px'},menu:'#jPanelMenu-menu',panel:'.jPanelMenu-panel',timeouts:{},clearTimeouts:function(){clearTimeout(b.timeouts.open),clearTimeout(b.timeouts.afterOpen),clearTimeout(b.timeouts.afterClose)},setPositionUnits:function(){for(var d=!1,e=['%','px','em'],a=0,c;a<e.length;a++)c=e[a],b.options.openPosition.toString().substr(-c.length)==c&&(d=!0,b.settings.positionUnits=c);d||(b.options.openPosition=parseInt(b.options.openPosition)+b.settings.positionUnits)},computePositionStyle:function(g,f){var e=g?b.options.openPosition:'0'+b.settings.positionUnits,a={},h,d,c;return b.settings.transformsSupported?(h=g&&b.options.direction=='right'?'-':'',d='translate3d('+h+e+',0,0)',c='transform',f?(a='',b.settings.cssPrefix!=''&&(a=b.settings.cssPrefix+c+':'+d+';'),a+=c+':'+d+';'):(b.settings.cssPrefix!=''&&(a[b.settings.cssPrefix+c]=d),a[c]=d)):f?(a='',a=b.options.direction+': '+e+';'):a[b.options.direction]=e,a},setCSSPrefix:function(){b.settings.cssPrefix=b.getCSSPrefix()},setjPanelMenuStyles:function(){var c='background:#fff',d=a('html').css('background-color'),e=a('body').css('background-color'),f=function(b){var c=[];return a.each(['background-color','background-image','background-position','background-repeat','background-attachment','background-size','background-clip'],function(d,a){b.css(a)!==''&&c.push(a+':'+b.css(a))}),c.join(';')};e!=='transparent'&&e!=="rgba(0, 0, 0, 0)"?c=f(a('body')):d!=='transparent'&&d!=="rgba(0, 0, 0, 0)"&&(c=f(a('html'))),a('#jPanelMenu-style-master').length==0&&a('body').append('<style id="jPanelMenu-style-master">body{width:100%}.jPanelMenu,body{overflow-x:hidden}#jPanelMenu-menu{display:block;position:fixed;top:0;'+b.options.direction+':0;height:100%;z-index:-1;overflow-x:hidden;overflow-y:scroll;-webkit-overflow-scrolling:touch}.jPanelMenu-panel{position:static;'+b.options.direction+':0;top:0;z-index:2;width:100%;min-height:100%;'+c+';}</style>')},setMenuState:function(c){var d=c?'open':'closed';a(b.options.panel).attr('data-menu-position',d)},getMenuState:function(){return a(b.options.panel).attr('data-menu-position')},menuIsOpen:function(){return b.getMenuState()=='open'},setMenuStyle:function(c){a(b.menu).css(c)},setPanelStyle:function(c){a(b.panel).css(c)},showMenu:function(){b.setMenuStyle({display:'block'}),b.setMenuStyle({'z-index':'1'})},hideMenu:function(){b.setMenuStyle({'z-index':'-1'}),b.setMenuStyle({display:'none'})},enableTransitions:function(e,f){var c=e/1e3,d=b.getCSSEasingFunction(f);b.disableTransitions(),a('body').append('<style id="jPanelMenu-style-transitions">.jPanelMenu-panel{'+b.settings.cssPrefix+'transition: all '+c+'s '+d+'; transition: all '+c+'s '+d+';}</style>')},disableTransitions:function(){a('#jPanelMenu-style-transitions').remove()},getCSSEasingFunction:function(a){switch(a){case'linear':return a;break;case'ease':return a;break;case'ease-in':return a;break;case'ease-out':return a;break;case'ease-in-out':return a;break;default:return'ease-in-out';break}},getJSEasingFunction:function(a){switch(a){case'linear':return a;break;default:return'swing';break}},getVendorPrefix:function(){var b,a,c;if('result'in arguments.callee)return arguments.callee.result;b=/^(Moz|Webkit|Khtml|O|ms|Icab)(?=[A-Z])/,a=document.getElementsByTagName('script')[0];for(c in a.style)if(b.test(c))return arguments.callee.result=c.match(b)[0];return'WebkitOpacity'in a.style?arguments.callee.result='Webkit':'KhtmlOpacity'in a.style?arguments.callee.result='Khtml':arguments.callee.result=''},getCSSPrefix:function(){var a=b.getVendorPrefix();return a!=''?'-'+a.toLowerCase()+'-':''},openMenu:function(c){var d,f,g,e;(typeof c=="undefined"||c==null)&&(c=b.options.animated),b.clearTimeouts(),b.options.before(),b.options.beforeOpen(),b.setMenuState(!0),b.showMenu(),d={none:!c,transitions:!!(c&&b.settings.transitionsSupported)},d.transitions||d.none?(d.none&&b.disableTransitions(),d.transitions&&b.enableTransitions(b.options.openDuration,b.options.openEasing),f=b.computePositionStyle(!0),b.setPanelStyle(f),b.timeouts.afterOpen=setTimeout(function(){b.options.after(),b.options.afterOpen(),b.initiateContentClickListeners()},b.options.openDuration)):(g=b.getJSEasingFunction(b.options.openEasing),e={},e[b.options.direction]=b.options.openPosition,a(b.panel).stop().animate(e,b.options.openDuration,g,function(){b.options.after(),b.options.afterOpen(),b.initiateContentClickListeners()}))},closeMenu:function(c){var d,f,g,e;(typeof c=="undefined"||c==null)&&(c=b.options.animated),b.clearTimeouts(),b.options.before(),b.options.beforeClose(),b.setMenuState(!1),d={none:!c,transitions:!!(c&&b.settings.transitionsSupported)},d.transitions||d.none?(d.none&&b.disableTransitions(),d.transitions&&b.enableTransitions(b.options.closeDuration,b.options.closeEasing),f=b.computePositionStyle(),b.setPanelStyle(f),b.timeouts.afterClose=setTimeout(function(){b.disableTransitions(),b.hideMenu(),b.options.after(),b.options.afterClose(),b.destroyContentClickListeners()},b.options.closeDuration)):(g=b.getJSEasingFunction(b.options.closeEasing),e={},e[b.options.direction]=0+b.settings.positionUnits,a(b.panel).stop().animate(e,b.options.closeDuration,g,function(){b.hideMenu(),b.options.after(),b.options.afterClose(),b.destroyContentClickListeners()}))},triggerMenu:function(a){b.menuIsOpen()?b.closeMenu(a):b.openMenu(a)},initiateClickListeners:function(){a(document).on('click touchend',b.options.trigger,function(a){b.triggerMenu(b.options.animated),a.preventDefault()})},destroyClickListeners:function(){a(document).off('click touchend',b.options.trigger,null)},initiateContentClickListeners:function(){if(!b.options.closeOnContentClick)return!1;a(document).on('click touchend',b.panel,function(a){b.menuIsOpen()&&b.closeMenu(b.options.animated),a.preventDefault()})},destroyContentClickListeners:function(){if(!b.options.closeOnContentClick)return!1;a(document).off('click touchend',b.panel,null)},initiateKeyboardListeners:function(){var c=['input','textarea','select'];a(document).on('keydown',function(e){var g=a(e.target),f=!1,d;if(a.each(c,function(){g.is(this.toString())&&(f=!0)}),f)return!0;for(mapping in b.options.keyboardShortcuts)e.which==b.options.keyboardShortcuts[mapping].code&&(d=b.options.keyboardShortcuts[mapping],d.open&&d.close?b.triggerMenu(b.options.animated):d.open&&!d.close&&!b.menuIsOpen()?b.openMenu(b.options.animated):!d.open&&d.close&&b.menuIsOpen()&&b.closeMenu(b.options.animated),e.preventDefault())})},destroyKeyboardListeners:function(){a(document).off('keydown',null)},setupMarkup:function(){a('html').addClass('jPanelMenu'),a(b.options.panel+' > *').not(b.menu+', '+b.options.excludedPanelContent).wrapAll('<div class="'+b.panel.replace('.','')+'"/>');var c=b.options.clone?a(b.options.menu).clone(b.options.keepEventHandlers):a(b.options.menu);c.attr('id',b.menu.replace('#','')).insertAfter(b.options.panel+' > '+b.panel)},resetMarkup:function(){a('html').removeClass('jPanelMenu'),a(b.options.panel+' > '+b.panel+' > *').unwrap(),a(b.menu).remove()},init:function(){b.options.beforeOn(),b.setPositionUnits(),b.setCSSPrefix(),b.initiateClickListeners(),Object.prototype.toString.call(b.options.keyboardShortcuts)==='[object Array]'&&b.initiateKeyboardListeners(),b.setjPanelMenuStyles(),b.setMenuState(!1),b.setupMarkup(),b.setPanelStyle({position:b.options.animated&&b.settings.panelPosition==='static'?'relative':b.settings.panelPosition}),b.setMenuStyle({width:b.options.openPosition}),b.closeMenu(!1),b.options.afterOn()},destroy:function(){b.options.beforeOff(),b.closeMenu(),b.destroyClickListeners(),Object.prototype.toString.call(b.options.keyboardShortcuts)==='[object Array]'&&b.destroyKeyboardListeners(),b.resetMarkup();var a={};a[b.options.direction]='auto',b.options.afterOff()}};return{on:b.init,off:b.destroy,trigger:b.triggerMenu,open:b.openMenu,close:b.closeMenu,isOpen:b.menuIsOpen,menu:b.menu,getMenu:function(){return a(b.menu)},panel:b.panel,getPanel:function(){return a(b.panel)},setPosition:function(a){(typeof a=="undefined"||a==null)&&(a=b.options.openPosition),b.options.openPosition=a,b.setMenuStyle({width:b.options.openPosition})}}}})(jQuery)
+/**
+  *
+  * jPanelMenu 1.4.1 (http://jpanelmenu.com)
+  * By Anthony Colangelo (http://acolangelo.com)
+  *
+* */
+
+(function($){
+  $.jPanelMenu = function(options) {
+    if ( typeof(options) == "undefined" || options == null ) { options = {}; };
+
+    var jP = {
+      options: $.extend({
+        menu: '#menu',
+        panel: 'body',
+        trigger: '.menu-trigger',
+        excludedPanelContent: 'style, script, .viewer',
+        clone: true,
+        keepEventHandlers: false,
+
+        direction: 'left',
+        openPosition: '250px',
+        animated: false,
+        closeOnContentClick: false,
+
+        keyboardShortcuts: [
+          {
+            code: 27,
+            open: false,
+            close: true 
+          },
+          {
+            code: 37,
+            open: false,
+            close: true 
+          },
+          {
+            code: 39,
+            open: true,
+            close: true 
+          },
+          {
+            code: 77,
+            open: true,
+            close: true 
+          }
+        ],
+
+        duration: 150,
+        openDuration: options.duration || 150,
+        closeDuration: options.duration || 150,
+
+        easing: 'ease-in-out',
+        openEasing: options.easing || 'ease-in-out',
+        closeEasing: options.easing || 'ease-in-out',
+
+        before: function(){ },
+        beforeOpen: function(){ },
+        beforeClose: function(){ },
+
+        after: function(){ },
+        afterOpen: function(){ },
+        afterClose: function(){ },
+
+        beforeOn: function(){ },
+        afterOn: function(){ },
+
+        beforeOff: function(){ },
+        afterOff: function(){ }
+      },options),
+
+      settings: {
+        transitionsSupported: 'WebkitTransition' in document.body.style ||
+                    'MozTransition' in document.body.style ||
+                    'msTransition' in document.body.style ||
+                    'OTransition' in document.body.style ||
+                    'Transition' in document.body.style
+        ,
+        transformsSupported:  'WebkitTransform' in document.body.style ||
+                    'MozTransform' in document.body.style ||
+                    'msTransform' in document.body.style ||
+                    'OTransform' in document.body.style ||
+                    'Transform' in document.body.style
+        ,
+        cssPrefix: '',
+        panelPosition: 'static',
+        positionUnits: 'px'
+      },
+
+      menu: '#jPanelMenu-menu',
+
+      panel: '.jPanelMenu-panel',
+
+      timeouts: {},
+
+      clearTimeouts: function() {
+        clearTimeout(jP.timeouts.open);
+        clearTimeout(jP.timeouts.afterOpen);
+        clearTimeout(jP.timeouts.afterClose);
+      },
+
+      setPositionUnits: function() {
+        var foundUnit = false,
+          allowedUnits = ['%','px','em']
+        ;
+
+        for (var unitID = 0; unitID < allowedUnits.length; unitID++) {
+          var unit = allowedUnits[unitID];
+          if ( jP.options.openPosition.toString().substr(-unit.length) == unit )
+          {
+            foundUnit = true;
+            jP.settings.positionUnits = unit;
+          }
+        }
+
+        if ( !foundUnit ) { jP.options.openPosition = parseInt(jP.options.openPosition) + jP.settings.positionUnits }
+      },
+
+      computePositionStyle: function(open, string) {
+        var position = (open)?jP.options.openPosition:'0' + jP.settings.positionUnits;
+        var property = {};
+        if ( jP.settings.transformsSupported ) {
+          var direction = (open && jP.options.direction == 'right')?'-':'';
+          var translate = 'translate3d(' + direction + position + ',0,0)';
+          var transform = 'transform';
+
+          if ( string ) {
+            property = '';
+            if ( jP.settings.cssPrefix != '' ) { property = jP.settings.cssPrefix + transform + ':' + translate + ';' }
+            property += transform + ':' + translate + ';';
+          } else {
+            if ( jP.settings.cssPrefix != '' ) {  property[jP.settings.cssPrefix + transform] = translate; }
+            property[transform] = translate;
+          }
+        } else {
+          if ( string ) {
+            property = '';
+            property = jP.options.direction + ': ' + position + ';';
+          } else {
+            property[jP.options.direction] = position;
+          }
+        }
+        return property;
+      },
+
+      setCSSPrefix: function() {
+        jP.settings.cssPrefix = jP.getCSSPrefix();
+      },
+
+      setjPanelMenuStyles: function() {
+        var bg = 'background:#fff',
+          htmlBG = $('html').css('background-color'),
+          bodyBG = $('body').css('background-color');
+
+        var backgroundGenerator = function(element){
+          var bgs = [];
+          $.each(['background-color','background-image','background-position','background-repeat','background-attachment','background-size','background-clip'], function(i,value){
+            if( element.css(value) !== '' ) {
+              bgs.push(value+':'+element.css(value));
+            }
+          });
+          return bgs.join(';');
+        };
+
+        if ( bodyBG !== 'transparent' && bodyBG !== "rgba(0, 0, 0, 0)") {
+          bg = backgroundGenerator($('body'));
+        } else if ( htmlBG !== 'transparent' && htmlBG !== "rgba(0, 0, 0, 0)") {
+          bg = backgroundGenerator($('html'));
+        }
+        
+        if ( $('#jPanelMenu-style-master').length == 0 ) {
+          $('body').append('<style id="jPanelMenu-style-master">body{width:100%}.jPanelMenu,body{overflow-x:hidden}#jPanelMenu-menu{display:block;position:fixed;top:0;'+jP.options.direction+':0;height:100%;z-index:-1;overflow-x:hidden;overflow-y:scroll;-webkit-overflow-scrolling:touch}.jPanelMenu-panel{position:static;'+jP.options.direction+':0;top:0;z-index:2;width:100%;min-height:100%;' + bg + ';}</style>');
+        }
+      },
+
+      setMenuState: function(open) {
+        var position = (open)?'open':'closed';
+        $(jP.options.panel).attr('data-menu-position', position);
+      },
+
+      getMenuState: function() {
+        return $(jP.options.panel).attr('data-menu-position');
+      },
+
+      menuIsOpen: function() {
+        if ( jP.getMenuState() == 'open' ) return true;
+        else return false;
+      },
+
+      setMenuStyle: function(styles) {
+        $(jP.menu).css(styles);
+      },
+
+      setPanelStyle: function(styles) {
+        $(jP.panel).css(styles);
+      },
+
+      showMenu: function() {
+        jP.setMenuStyle({
+          display: 'block'
+        });
+        jP.setMenuStyle({
+          'z-index': '1'
+        });
+      },
+
+      hideMenu: function() {
+        jP.setMenuStyle({
+          'z-index': '-1'
+        });
+        jP.setMenuStyle({
+          display: 'none'
+        });
+      },
+
+      enableTransitions: function(duration, easing) {
+        var formattedDuration = duration/1000;
+        var formattedEasing = jP.getCSSEasingFunction(easing);
+        jP.disableTransitions();
+        $('body').append('<style id="jPanelMenu-style-transitions">.jPanelMenu-panel{' + jP.settings.cssPrefix + 'transition: all ' + formattedDuration + 's ' + formattedEasing + '; transition: all ' + formattedDuration + 's ' + formattedEasing + ';}</style>');
+      },
+
+      disableTransitions: function() {
+        $('#jPanelMenu-style-transitions').remove();
+      },
+
+      getCSSEasingFunction: function(name) {
+        switch ( name )
+        {
+          case 'linear':
+            return name;
+            break;
+
+          case 'ease':
+            return name;
+            break;
+
+          case 'ease-in':
+            return name;
+            break;
+
+          case 'ease-out':
+            return name;
+            break;
+
+          case 'ease-in-out':
+            return name;
+            break;
+
+          default:
+            return 'ease-in-out';
+            break;
+        }
+      },
+
+      getJSEasingFunction: function(name) {
+        switch ( name )
+        {
+          case 'linear':
+            return name;
+            break;
+
+          default:
+            return 'swing';
+            break;
+        }
+      },
+
+      getVendorPrefix: function() {
+        // Thanks to Lea Verou for this beautiful function. (http://lea.verou.me/2009/02/find-the-vendor-prefix-of-the-current-browser)
+        if('result' in arguments.callee) return arguments.callee.result;
+
+        var regex = /^(Moz|Webkit|Khtml|O|ms|Icab)(?=[A-Z])/;
+
+        var someScript = document.getElementsByTagName('script')[0];
+
+        for(var prop in someScript.style)
+        {
+          if(regex.test(prop))
+          {
+            // test is faster than match, so it's better to perform
+            // that on the lot and match only when necessary
+            return arguments.callee.result = prop.match(regex)[0];
+          }
+
+        }
+
+        // Nothing found so far? Webkit does not enumerate over the CSS properties of the style object.
+        // However (prop in style) returns the correct value, so we'll have to test for
+        // the precence of a specific property
+        if('WebkitOpacity' in someScript.style) return arguments.callee.result = 'Webkit';
+        if('KhtmlOpacity' in someScript.style) return arguments.callee.result = 'Khtml';
+
+        return arguments.callee.result = '';
+      },
+
+      getCSSPrefix: function() {
+        var prefix = jP.getVendorPrefix();
+        if ( prefix != '' ) { return '-' + prefix.toLowerCase() + '-'; }
+        return '';
+      },
+
+      openMenu: function(animated) {
+        if ( typeof(animated) == "undefined" || animated == null ) { animated = jP.options.animated };
+        
+        jP.clearTimeouts();
+
+        jP.options.before();
+        jP.options.beforeOpen();
+
+        jP.setMenuState(true);
+        
+        jP.showMenu();
+
+        var animationChecks = {
+          none: (!animated)?true:false,
+          transitions: (animated && jP.settings.transitionsSupported)?true:false
+        };
+
+        if ( animationChecks.transitions || animationChecks.none ) {
+          if ( animationChecks.none ) jP.disableTransitions();
+          if ( animationChecks.transitions ) jP.enableTransitions(jP.options.openDuration, jP.options.openEasing);
+
+          var newPanelStyle = jP.computePositionStyle(true);
+          jP.setPanelStyle(newPanelStyle);
+
+          jP.timeouts.afterOpen = setTimeout(function(){
+            jP.options.after();
+            jP.options.afterOpen();
+            jP.initiateContentClickListeners();
+          }, jP.options.openDuration);
+        }
+        else {
+          var formattedEasing = jP.getJSEasingFunction(jP.options.openEasing);
+
+          var animationOptions = {};
+          animationOptions[jP.options.direction] = jP.options.openPosition;
+          $(jP.panel).stop().animate(animationOptions, jP.options.openDuration, formattedEasing, function(){
+            jP.options.after();
+            jP.options.afterOpen();
+            jP.initiateContentClickListeners();
+          });
+        }
+      },
+
+      closeMenu: function(animated) {
+        if ( typeof(animated) == "undefined" || animated == null ) { animated = jP.options.animated };
+
+        jP.clearTimeouts();
+
+        jP.options.before();
+        jP.options.beforeClose();
+
+        jP.setMenuState(false);
+
+        var animationChecks = {
+          none: (!animated)?true:false,
+          transitions: (animated && jP.settings.transitionsSupported)?true:false
+        };
+
+        if ( animationChecks.transitions || animationChecks.none ) {
+          if ( animationChecks.none ) jP.disableTransitions();
+          if ( animationChecks.transitions ) jP.enableTransitions(jP.options.closeDuration, jP.options.closeEasing);
+
+          var newPanelStyle = jP.computePositionStyle();
+          jP.setPanelStyle(newPanelStyle);
+
+          jP.timeouts.afterClose = setTimeout(function(){
+            jP.disableTransitions();
+
+            jP.hideMenu();
+            jP.options.after();
+            jP.options.afterClose();
+            jP.destroyContentClickListeners();
+          }, jP.options.closeDuration);
+        }
+        else {
+          var formattedEasing = jP.getJSEasingFunction(jP.options.closeEasing);
+
+          var animationOptions = {};
+          animationOptions[jP.options.direction] = 0 + jP.settings.positionUnits;
+          $(jP.panel).stop().animate(animationOptions, jP.options.closeDuration, formattedEasing, function(){
+            jP.hideMenu();
+            jP.options.after();
+            jP.options.afterClose();
+            jP.destroyContentClickListeners();
+          });
+        }
+      },
+
+      triggerMenu: function(animated) {
+        if ( jP.menuIsOpen() ) jP.closeMenu(animated);
+        else jP.openMenu(animated);
+      },
+
+      initiateClickListeners: function() {
+        $(document).on('click touchend',jP.options.trigger,function(e){
+          jP.triggerMenu(jP.options.animated); e.preventDefault();
+        });
+      },
+
+      destroyClickListeners: function() {
+        $(document).off('click touchend',jP.options.trigger,null);
+      },
+
+      initiateContentClickListeners: function() {
+        if ( !jP.options.closeOnContentClick ) return false;
+
+        $(document).on('click touchend',jP.panel,function(e){
+          if ( jP.menuIsOpen() ) jP.closeMenu(jP.options.animated);
+          e.preventDefault();
+        });
+      },
+
+      destroyContentClickListeners: function() {
+        if ( !jP.options.closeOnContentClick ) return false;
+
+        $(document).off('click touchend',jP.panel,null);
+      },
+
+      initiateKeyboardListeners: function() {
+        var preventKeyListeners = ['input', 'textarea', 'select'];
+        $(document).on('keydown',function(e){
+          var target = $(e.target),
+            prevent = false;
+
+          $.each(preventKeyListeners, function(){
+            if (target.is(this.toString())) {
+              prevent = true;
+            }
+          });
+
+          if ( prevent ) return true;
+
+          for ( mapping in jP.options.keyboardShortcuts ) {
+            if ( e.which == jP.options.keyboardShortcuts[mapping].code ) {
+              var key = jP.options.keyboardShortcuts[mapping];
+
+              if ( key.open && key.close ) { jP.triggerMenu(jP.options.animated); }
+              else if ( (key.open && !key.close) && !jP.menuIsOpen() ) { jP.openMenu(jP.options.animated); }
+              else if ( (!key.open && key.close) && jP.menuIsOpen() ) { jP.closeMenu(jP.options.animated); }
+
+              e.preventDefault();
+            }
+          }
+        });
+      },
+
+      destroyKeyboardListeners: function() {
+        $(document).off('keydown',null);
+      },
+
+      setupMarkup: function() {
+        $('html').addClass('jPanelMenu');
+        $(jP.options.panel + ' > *').not(jP.menu + ', ' + jP.options.excludedPanelContent).wrapAll('<div class="' + jP.panel.replace('.','') + '"/>');
+        var menu = ( jP.options.clone )?$(jP.options.menu).clone(jP.options.keepEventHandlers):$(jP.options.menu);
+        menu.attr('id', jP.menu.replace('#','')).insertAfter(jP.options.panel + ' > ' + jP.panel);
+      },
+
+      resetMarkup: function() {
+        $('html').removeClass('jPanelMenu');
+        $(jP.options.panel + ' > ' + jP.panel + ' > *').unwrap();
+        $(jP.menu).remove();
+      },
+
+      init: function() {
+        jP.options.beforeOn();
+
+        jP.setPositionUnits();
+        jP.setCSSPrefix();
+        jP.initiateClickListeners();
+        if ( Object.prototype.toString.call(jP.options.keyboardShortcuts) === '[object Array]' ) { jP.initiateKeyboardListeners(); }
+
+        jP.setjPanelMenuStyles();
+        jP.setMenuState(false);
+        jP.setupMarkup();
+
+        jP.setPanelStyle({ position: (( jP.options.animated && jP.settings.panelPosition === 'static' )?'relative':jP.settings.panelPosition) });
+        jP.setMenuStyle({ width: jP.options.openPosition });
+
+        jP.closeMenu(false);
+
+        jP.options.afterOn();
+      },
+
+      destroy: function() {
+        jP.options.beforeOff();
+
+        jP.closeMenu();
+        jP.destroyClickListeners();
+        if ( Object.prototype.toString.call(jP.options.keyboardShortcuts) === '[object Array]' ) { jP.destroyKeyboardListeners(); }
+
+        jP.resetMarkup();
+        var childrenStyles = {};
+        childrenStyles[jP.options.direction] = 'auto';
+
+        jP.options.afterOff();
+      }
+    };
+
+    return {
+      on: jP.init,
+      off: jP.destroy,
+      trigger: jP.triggerMenu,
+      open: jP.openMenu,
+      close: jP.closeMenu,
+      isOpen: jP.menuIsOpen,
+      menu: jP.menu,
+      getMenu: function() { return $(jP.menu); },
+      panel: jP.panel,
+      getPanel: function() { return $(jP.panel); },
+      setPosition: function(position) {
+        if ( typeof(position) == "undefined" || position == null ) {
+          position = jP.options.openPosition
+        }
+        jP.options.openPosition = position;
+        jP.setMenuStyle({ width: jP.options.openPosition });
+      }
+    };
+  };
+})(jQuery);

@@ -1,1 +1,170 @@
-window.console=window.console||function(){var a={};return a.log=a.warn=a.debug=a.info=a.error=a.time=a.dir=a.profile=a.clear=a.exception=a.trace=a.assert=function(){},a}(),jQuery(document).ready(function(a){a("#style-switcher .green").click(function(){return a("#colors").attr("href","css/colors/green.css"),!1}),a("#style-switcher .blue").click(function(){return a("#colors").attr("href","css/colors/blue.css"),!1}),a("#style-switcher .orange").click(function(){return a("#colors").attr("href","css/colors/orange.css"),!1}),a("#style-switcher .navy").click(function(){return a("#colors").attr("href","css/colors/navy.css"),!1}),a("#style-switcher .yellow").click(function(){return a("#colors").attr("href","css/colors/yellow.css"),!1}),a("#style-switcher .peach").click(function(){return a("#colors").attr("href","css/colors/peach.css"),!1}),a("#style-switcher .beige").click(function(){return a("#colors").attr("href","css/colors/beige.css"),!1}),a("#style-switcher .purple").click(function(){return a("#colors").attr("href","css/colors/purple.css"),!1}),a("#style-switcher .red").click(function(){return a("#colors").attr("href","css/colors/red.css"),!1}),a("#style-switcher .pink").click(function(){return a("#colors").attr("href","css/colors/pink.css"),!1}),a("#style-switcher .celadon").click(function(){return a("#colors").attr("href","css/colors/celadon.css"),!1}),a("#style-switcher .brown").click(function(){return a("#colors").attr("href","css/colors/brown.css"),!1}),a("#style-switcher .cherry").click(function(){return a("#colors").attr("href","css/colors/cherry.css"),!1}),a("#style-switcher .gray").click(function(){return a("#colors").attr("href","css/colors/gray.css"),!1}),a("#style-switcher .darkcol").click(function(){return a("#colors").attr("href","css/colors/dark.css"),!1}),a("#style-switcher .cyan").click(function(){return a("#colors").attr("href","css/colors/cyan.css"),!1}),a("#style-switcher .olive").click(function(){return a("#colors").attr("href","css/colors/olive.css"),!1}),a("#style-switcher h2 a").click(function(c){c.preventDefault();var b=a("#style-switcher");console.log(b.css("left")),b.css("left")==="-205px"?a("#style-switcher").animate({left:"0px"}):a("#style-switcher").animate({left:"-205px"})}),a("#layout-style").change(function(b){a(this).val()==1?(a("body").addClass("boxed"),a("body").removeClass("fullwidth"),a(window).resize()):(a("body").removeClass("boxed"),a("body").addClass("fullwidth"),a(window).resize())}),a("#layout-switcher").on('change',function(){a('#layout').attr('href',a(this).val()+'.css')}),a(".colors li a").click(function(b){b.preventDefault(),a(this).parent().parent().find("a").removeClass("active"),a(this).addClass("active")}),a('.bg li a').click(function(){var b=a('#style-switcher select[id=layout-style]').find('option:selected').val(),c;b=='1'?(c=a(this).css("backgroundImage"),a("body").css("backgroundImage",c)):alert('Please select boxed layout')}),a('.bgsolid li a').click(function(){var b=a('#style-switcher select[id=layout-style]').find('option:selected').val(),c;b=='1'?(c=a(this).css('backgroundColor'),a('body').css('backgroundColor',c).css('backgroundImage','none')):alert('Please select boxed layout')}),a("#reset a").click(function(b){b.preventDefault(),a("body").removeClass("boxed"),a("header").removeClass("alternative"),a("header").removeClass("full-width"),a(".colors li a").removeClass("active"),a("#colors").attr("href","css/colors/blue.css"),a(window).resize()})})
+/*-----------------------------------------------------------------------------------
+/* Styles Switcher
+-----------------------------------------------------------------------------------*/
+
+window.console = window.console || (function(){
+	var c = {}; c.log = c.warn = c.debug = c.info = c.error = c.time = c.dir = c.profile = c.clear = c.exception = c.trace = c.assert = function(){};
+	return c;
+})();
+
+
+jQuery(document).ready(function($) {
+	
+		// Color Changer
+		$("#style-switcher .green" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/green.css" );
+			return false;
+		});
+		
+		$("#style-switcher .blue" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/blue.css" );
+			return false;
+		});
+		
+		$("#style-switcher .orange" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/orange.css" );
+			return false;
+		});
+		
+		$("#style-switcher .navy" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/navy.css" );
+			return false;
+		});
+		
+		$("#style-switcher .yellow" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/yellow.css" );
+			return false;
+		});
+		
+		$("#style-switcher .peach" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/peach.css" );
+			return false;
+		});
+		
+		$("#style-switcher .beige" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/beige.css" );
+			return false;
+		});
+
+		$("#style-switcher .purple" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/purple.css" );
+			return false;
+		});
+
+		$("#style-switcher .red" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/red.css" );
+			return false;
+		});
+
+		$("#style-switcher .pink" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/pink.css" );
+			return false;
+		});
+		
+		$("#style-switcher .celadon" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/celadon.css" );
+			return false;
+		});
+		
+		$("#style-switcher .brown" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/brown.css" );
+			return false;
+		});
+		
+		$("#style-switcher .cherry" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/cherry.css" );
+			return false;
+		});
+		
+		$("#style-switcher .gray" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/gray.css" );
+			return false;
+		});
+		
+		$("#style-switcher .darkcol" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/dark.css" );
+			return false;
+		});
+		
+		$("#style-switcher .cyan" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/cyan.css" );
+			return false;
+		});
+		
+		$("#style-switcher .olive" ).click(function(){
+			$("#colors" ).attr("href", "css/colors/olive.css" );
+			return false;
+		});
+
+
+		$("#style-switcher h2 a").click(function(e){
+			e.preventDefault();
+			var div = $("#style-switcher");
+			console.log(div.css("left"));
+			if (div.css("left") === "-205px") {
+				$("#style-switcher").animate({
+					left: "0px"
+				}); 
+			} else {
+				$("#style-switcher").animate({
+					left: "-205px"
+				});
+			}
+		});
+
+		//Layout Switcher
+	   $("#layout-style").change(function(e){
+			if( $(this).val() == 1){
+				$("body").addClass("boxed");
+				$("body").removeClass("fullwidth");
+				$(window).resize();
+			} else{
+				$("body").removeClass("boxed");
+				$("body").addClass("fullwidth");
+				$(window).resize();
+			}
+		});
+
+		$("#layout-switcher").on('change', function() {
+			$('#layout').attr('href', $(this).val() + '.css');
+		});
+
+		$(".colors li a").click(function(e){
+			e.preventDefault();
+			$(this).parent().parent().find("a").removeClass("active");
+			$(this).addClass("active");
+		});
+		
+		$('.bg li a').click(function() {
+			var current = $('#style-switcher select[id=layout-style]').find('option:selected').val();
+			if(current == '1') {
+				var bg = $(this).css("backgroundImage");
+				$("body").css("backgroundImage",bg);
+			} else {
+				alert('Please select boxed layout');
+			}
+		});
+
+		$('.bgsolid li a').click(function() {
+			var current = $('#style-switcher select[id=layout-style]').find('option:selected').val();
+			if(current == '1') {
+			var bg = $(this).css('backgroundColor');
+			$('body').css('backgroundColor',bg).css('backgroundImage','none')
+			} else {
+				alert('Please select boxed layout');
+			}
+		});
+
+
+		$("#reset a").click(function(e){
+			e.preventDefault();
+			$("body" ).removeClass("boxed");
+			$("header" ).removeClass("alternative");
+			$("header" ).removeClass("full-width");
+			$(".colors li a" ).removeClass("active");
+			$("#colors" ).attr("href", "css/colors/blue.css" );
+			$(window).resize();
+		});
+			
+
+	});

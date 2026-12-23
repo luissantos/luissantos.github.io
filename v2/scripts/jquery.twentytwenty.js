@@ -1,1 +1,127 @@
-(function(a){a.fn.twentytwenty=function(b){var b=a.extend({default_offset_pct:.5,orientation:'horizontal',follow_mouse:!1},b);return this.each(function(){var f=b.default_offset_pct,c=a(this),e=b.orientation,q=e==='vertical'?'down':'left',o=e==='vertical'?'up':'right',d,p,g,h,m,n,k,l,i,j;c.wrap("<div class='twentytwenty-wrapper twentytwenty-"+e+"'></div>"),c.append("<div class='twentytwenty-overlay'></div>"),d=c.find("img:first"),p=c.find("img:last"),c.append("<div class='twentytwenty-handle'></div>"),g=c.find(".twentytwenty-handle"),g.append("<span class='twentytwenty-"+q+"-arrow'></span>"),g.append("<span class='twentytwenty-"+o+"-arrow'></span>"),c.addClass("twentytwenty-container"),d.addClass("twentytwenty-before"),p.addClass("twentytwenty-after"),h=c.find(".twentytwenty-overlay"),h.append("<div class='twentytwenty-before-label'></div>"),h.append("<div class='twentytwenty-after-label'></div>"),m=function(a){var b=d.width(),c=d.height();return{w:b+"px",h:c+"px",cw:a*b+"px",ch:a*c+"px"}},n=function(a){e==='vertical'?d.css("clip","rect(0,"+a.w+","+a.ch+",0)"):d.css("clip","rect(0,"+a.cw+","+a.h+",0)"),c.css("height",a.h)},k=function(b){var a=m(b);g.css(e==="vertical"?"top":"left",e==="vertical"?a.ch:a.cw),n(a)},l=function(a){c.hasClass("active")&&(f=e==='vertical'?(a.pageY-offsetY)/imgHeight:(a.pageX-i)/j,f<0&&(f=0),f>1&&(f=1),k(f))},a(window).on("resize.twentytwenty",function(a){k(f)}),i=0,j=0,g.on("movestart",function(a){(a.distX>a.distY&&a.distX<-a.distY||a.distX<a.distY&&a.distX>-a.distY)&&e!=='vertical'?a.preventDefault():(a.distX<a.distY&&a.distX<-a.distY||a.distX>a.distY&&a.distX>-a.distY)&&e==='vertical'&&a.preventDefault(),c.addClass("active"),i=c.offset().left,offsetY=c.offset().top,j=d.width(),imgHeight=d.height()}),g.on("moveend",function(a){c.removeClass("active")}),g.on("move",function(a){l(a)}),c.find("img").on("mousedown",function(a){a.preventDefault()}),b.follow_mouse&&(h.children().css('opacity','1'),c.on("mousemove touchmove",function(a){h.children().css('opacity','0'),c.addClass("active"),i=c.offset().left,offsetY=c.offset().top,j=d.width(),imgHeight=d.height(),l(a)}),c.on("mouseleave touchend",function(a){c.removeClass("active"),h.children().css('opacity','1')})),a(window).trigger("resize.twentytwenty")})}})(jQuery)
+(function($){
+
+  $.fn.twentytwenty = function(options) {
+    var options = $.extend({default_offset_pct: 0.5, orientation: 'horizontal', follow_mouse: false}, options);
+    return this.each(function() {
+
+      var sliderPct = options.default_offset_pct;
+      var container = $(this);
+      var sliderOrientation = options.orientation;
+      var beforeDirection = (sliderOrientation === 'vertical') ? 'down' : 'left';
+      var afterDirection = (sliderOrientation === 'vertical') ? 'up' : 'right';
+
+      container.wrap("<div class='twentytwenty-wrapper twentytwenty-" + sliderOrientation + "'></div>");
+      container.append("<div class='twentytwenty-overlay'></div>");
+      var beforeImg = container.find("img:first");
+      var afterImg = container.find("img:last");
+      container.append("<div class='twentytwenty-handle'></div>");
+      var slider = container.find(".twentytwenty-handle");
+      slider.append("<span class='twentytwenty-" + beforeDirection + "-arrow'></span>");
+      slider.append("<span class='twentytwenty-" + afterDirection + "-arrow'></span>");
+      container.addClass("twentytwenty-container");
+      beforeImg.addClass("twentytwenty-before");
+      afterImg.addClass("twentytwenty-after");
+
+      var overlay = container.find(".twentytwenty-overlay");
+      overlay.append("<div class='twentytwenty-before-label'></div>");
+      overlay.append("<div class='twentytwenty-after-label'></div>");
+
+      var calcOffset = function(dimensionPct) {
+        var w = beforeImg.width();
+        var h = beforeImg.height();
+        return {
+          w: w+"px",
+          h: h+"px",
+          cw: (dimensionPct*w)+"px",
+          ch: (dimensionPct*h)+"px"
+        };
+      };
+
+      var adjustContainer = function(offset) {
+        if (sliderOrientation === 'vertical') {
+          beforeImg.css("clip", "rect(0,"+offset.w+","+offset.ch+",0)");
+        }
+        else {
+          beforeImg.css("clip", "rect(0,"+offset.cw+","+offset.h+",0)");
+      }
+        container.css("height", offset.h);
+      };
+
+      var adjustSlider = function(pct) {
+        var offset = calcOffset(pct);
+        slider.css((sliderOrientation==="vertical") ? "top" : "left", (sliderOrientation==="vertical") ? offset.ch : offset.cw);
+        adjustContainer(offset);
+      };
+
+      var performMove = function(e) {
+        if (container.hasClass("active")) {
+          sliderPct = (sliderOrientation === 'vertical') ? (e.pageY-offsetY)/imgHeight : (e.pageX-offsetX)/imgWidth;
+          if (sliderPct < 0) {
+            sliderPct = 0;
+          }
+          if (sliderPct > 1) {
+            sliderPct = 1;
+          }
+          adjustSlider(sliderPct);
+        }
+      };
+
+      $(window).on("resize.twentytwenty", function(e) {
+        adjustSlider(sliderPct);
+      });
+
+      var offsetX = 0;
+      var imgWidth = 0;
+
+      slider.on("movestart", function(e) {
+        if (((e.distX > e.distY && e.distX < -e.distY) || (e.distX < e.distY && e.distX > -e.distY)) && sliderOrientation !== 'vertical') {
+          e.preventDefault();
+        }
+        else if (((e.distX < e.distY && e.distX < -e.distY) || (e.distX > e.distY && e.distX > -e.distY)) && sliderOrientation === 'vertical') {
+          e.preventDefault();
+        }
+        container.addClass("active");
+        offsetX = container.offset().left;
+        offsetY = container.offset().top;
+        imgWidth = beforeImg.width();
+        imgHeight = beforeImg.height();
+      });
+
+      slider.on("moveend", function(e) {
+        container.removeClass("active");
+      });
+
+      slider.on("move", function(e) {
+        performMove(e);
+      });
+
+      container.find("img").on("mousedown", function(event) {
+        event.preventDefault();
+      });
+
+      if (options.follow_mouse) {
+        overlay.children().css('opacity', '1');
+
+        container.on("mousemove touchmove", function(e) {
+          overlay.children().css('opacity', '0');
+
+          container.addClass("active");
+          offsetX = container.offset().left;
+          offsetY = container.offset().top;
+          imgWidth = beforeImg.width();
+          imgHeight = beforeImg.height();
+
+          performMove(e);
+        });
+
+        container.on("mouseleave touchend", function(e) {
+          container.removeClass("active");
+          overlay.children().css('opacity', '1');
+        });
+      }
+
+      $(window).trigger("resize.twentytwenty");
+    });
+  };
+
+})(jQuery);

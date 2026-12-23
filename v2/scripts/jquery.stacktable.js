@@ -1,1 +1,56 @@
-(function(a){a.fn.stacktable=function(c){var d=this,e={id:'stacktable small-only',hideOriginal:!0},b=a.extend({},e,c);return d.each(function(){var d=a('<table class="'+b.id+'"><tbody></tbody></table>'),c;typeof b.myClass!==void 0&&d.addClass(b.myClass),c='',$table=a(this),$table.addClass('stacktable large-only'),$topRow=$table.find('tr').eq(0),$table.find('tr').each(function(b,d){b===0||a(this).find('td,th').each(function(b,d){b===0?c+='<tr class="st-space"><td></td><td></td></tr><tr class="st-new-item"><td class="st-key"></td><td class="st-val st-head-row">'+a(this).html()+'</td></tr>':a(this).html()!==''&&(c+='<tr>',$topRow.find('td,th').eq(b).html()?c+='<td class="st-key">'+$topRow.find('td,th').eq(b).html()+'</td>':c+='<td class="st-key"></td>',c+='<td class="st-val">'+a(this).html()+'</td>',c+='</tr>')})}),d.append(a(c)),$table.before(d),b.hideOriginal||$table.show()})}})(jQuery)
+/**
+ * stacktable.js
+ * Author & copyright (c) 2012: John Polacek
+ * Dual MIT & GPL license
+ *
+ * Page: http://johnpolacek.github.com/stacktable.js
+ * Repo: https://github.com/johnpolacek/stacktable.js/
+ *
+ * jQuery plugin for stacking tables on small screens
+ *
+ */
+;(function($) {
+
+  $.fn.stacktable = function(options) {
+    var $tables = this,
+        defaults = {id:'stacktable small-only',hideOriginal:true},
+        settings = $.extend({}, defaults, options);
+
+    return $tables.each(function() {
+      var $stacktable = $('<table class="'+settings.id+'"><tbody></tbody></table>');
+      if (typeof settings.myClass !== undefined) $stacktable.addClass(settings.myClass);
+      var markup = '';
+      $table = $(this);
+      $table.addClass('stacktable large-only');
+      $topRow = $table.find('tr').eq(0);
+      $table.find('tr').each(function(index,value) {
+        if (index===0) {
+          //markup += '<tr><th class="st-head-row st-head-row-main" colspan="2">'+$(this).find('th,td').eq(0).html()+'</th></tr>';
+        } else {
+          $(this).find('td,th').each(function(index,value) {
+            if (index===0) {
+              markup += '<tr class="st-space"><td></td><td></td></tr><tr class="st-new-item"><td class="st-key"></td><td class="st-val st-head-row">'+$(this).html()+'</td></tr>';
+            } else {
+              if ($(this).html() !== ''){
+                markup += '<tr>';
+                if ($topRow.find('td,th').eq(index).html()){
+                  markup += '<td class="st-key">'+$topRow.find('td,th').eq(index).html()+'</td>';
+                } else {
+                  markup += '<td class="st-key"></td>';
+                }
+                markup += '<td class="st-val">'+$(this).html()+'</td>';
+                markup += '</tr>';
+              }
+            }
+          });
+        }
+      });
+      $stacktable.append($(markup));
+      $table.before($stacktable);
+      if (!settings.hideOriginal) $table.show();
+    });
+  };
+
+
+
+}(jQuery));
