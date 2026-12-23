@@ -1,7 +1,0 @@
-{{ if ne .Site.Config.Services.Disqus.Shortname "" }}
-{{ if not (in (printf "%#v" .Site.BaseURL) "localhost") }}
-<article class="post">
-    {{ template "_internal/disqus.html" . }}
-</article>
-{{ end }}
-{{ end }}

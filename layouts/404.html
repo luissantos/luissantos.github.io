@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Luis Santos</title>
+  <meta name="description" content="Page not found — Luis Santos.">
+  <link rel="stylesheet" href="{{ "css/home.css" | relURL }}">
+  <style>
+    .nf-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: calc(100vh - 11rem);
+      padding: 4.5rem 0;
+      text-align: center;
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .nf-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(0, 217, 255, 0.15) 1px, transparent 1.2px);
+      background-size: 30px 30px;
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 45%, #000 15%, transparent 78%);
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 45%, #000 15%, transparent 78%);
+      opacity: 0.55;
+    }
+    .nf-hero::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      width: 640px;
+      height: 380px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse, rgba(255, 0, 110, 0.15), transparent 65%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+    .nf-hero .shell {
+      position: relative;
+      z-index: 1;
+    }
+    .nf-code {
+      margin: 1.4rem 0 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(8rem, 24vw, 18rem);
+      line-height: 0.76;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: center;
+      gap: 0.01em;
+    }
+    .nf-code .cyan {
+      color: var(--link);
+      text-shadow: 0 0 42px rgba(0, 217, 255, 0.18);
+    }
+    .nf-code .pink {
+      color: var(--accent);
+    }
+    .nf-tag {
+      margin: 1.15rem 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .nf-tag .pink {
+      color: var(--accent);
+    }
+    .nf-roles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 0.75rem;
+      margin: 1.35rem 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nf-roles .slash {
+      color: var(--accent);
+    }
+    .nf-hero .lead {
+      max-width: 46ch;
+      margin: 1.1rem auto 0;
+    }
+    .nf-hero .hero-cta {
+      margin-top: 2rem;
+    }
+    @media (max-width: 620px) {
+      .nf-hero {
+        min-height: 0;
+        padding: 3.25rem 0;
+      }
+      .nf-code {
+        font-size: 42vw;
+      }
+      .hero-cta .btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body class="option-4">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="{{ "/" | relURL }}">LUIS SANTOS<span class="brand-mark">_</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="{{ "/" | relURL }}#expertise">Expertise</a>
+        <a href="{{ "/" | relURL }}#about">About</a>
+        <a href="{{ "resume/" | relURL }}">Resume</a>
+        <a href="https://www.linkedin.com/in/luissantos87/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--primary" href="https://rebels.pt/" target="_blank" rel="noopener">Hire Me ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nf-hero">
+      <div class="shell">
+        <p class="eyebrow">Error 404 · Page not found</p>
+        <h1 class="nf-code"><span>4</span><span class="cyan">0</span><span class="pink">4</span></h1>
+        <p class="nf-tag">This page took a wrong turn<span class="pink">_</span></p>
+        <p class="nf-roles">
+          <span>Lost</span><span class="slash" aria-hidden="true">/</span>
+          <span>Off the map</span><span class="slash" aria-hidden="true">/</span>
+          <span>Nothing here</span>
+        </p>
+        <p class="lead">The page you’re looking for has moved or no longer exists. Head back home or jump to the resume.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="{{ "/" | relURL }}">Back home</a>
+          <a class="btn btn--ghost" href="{{ "resume/" | relURL }}">View resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <div class="footer-brand">LUIS SANTOS<span class="brand-mark">_</span></div>
+        <p class="footer-note">© 2026 Luis Santos. All rights reserved.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="{{ "resume/" | relURL }}">Resume ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/luissantos87/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
